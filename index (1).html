@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BabyClick · Panduan Penjagaan Bayi</title>
+<meta name="description" content="BabyClick ialah panduan dipercayai untuk penjagaan bayi, pemakanan dan kesihatan. Maklumat tumbesaran, idea makanan sihat dan tips penjagaan penyakit biasa." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23E1764F'/><path d='M16 24c-5-3.4-8-6.6-8-10a4.2 4.2 0 0 1 8-1.7A4.2 4.2 0 0 1 24 14c0 3.4-3 6.6-8 10z' fill='%23FBE7DD'/></svg>">
+<style>
+  :root{
+    --bg:#FBF6EF;
+    --surface:#FFFFFF;
+    --surface-soft:#FFFDFA;
+    --ink:#3B2D27;
+    --ink-soft:#7A6A62;
+    --line:#ECE0D3;
+    --line-soft:#F3EADF;
+    --primary:#E1764F;
+    --primary-deep:#C75C36;
+    --primary-soft:#FBE7DD;
+    --sage:#6FA384;
+    --sage-deep:#527C63;
+    --sage-soft:#E6F0E8;
+    --gold:#E7B24C;
+    --gold-soft:#FBEFD3;
+    --shadow-sm:0 2px 10px rgba(59,45,39,.06);
+    --shadow-md:0 16px 44px -16px rgba(59,45,39,.20);
+    --shadow-lg:0 34px 80px -28px rgba(59,45,39,.30);
+    --r-sm:14px; --r:20px; --r-lg:28px; --r-xl:38px;
+    --maxw:1140px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"DM Sans",sans-serif;
+    color:var(--ink);
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(60rem 40rem at 88% -8%, rgba(231,178,76,.16), transparent 60%),
+      radial-gradient(48rem 38rem at -6% 6%, rgba(111,163,132,.16), transparent 60%),
+      radial-gradient(60rem 50rem at 50% 120%, rgba(225,118,79,.12), transparent 60%);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* subtle grain */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+    opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+
+  /* ---------- typography ---------- */
+  h1,h2,h3,h4{font-family:"Fraunces",serif;font-weight:500;line-height:1.08;margin:0;letter-spacing:-.01em;color:var(--ink);}
+  .eyebrow{
+    font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--primary-deep);margin:0 0 .9rem;display:inline-flex;align-items:center;gap:.5rem;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--primary);border-radius:2px;}
+  .lead{font-size:1.06rem;color:var(--ink-soft);max-width:42ch;}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:.55rem;
+    padding:.85rem 1.5rem;border-radius:999px;font-weight:700;font-size:.98rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;
+    font-family:"DM Sans",sans-serif;
+  }
+  .btn svg{width:18px;height:18px;}
+  .btn-primary{background:var(--primary);color:#fff;box-shadow:0 12px 26px -10px rgba(199,92,54,.65);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 34px -10px rgba(199,92,54,.7);}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line);}
+  .btn-ghost:hover{transform:translateY(-2px);background:#fff;border-color:#e0d2c2;box-shadow:var(--shadow-sm);}
+  .btn-back{
+    background:transparent;color:var(--primary-deep);padding:.55rem .2rem;font-weight:700;font-size:.95rem;
+    display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border:none;font-family:inherit;
+  }
+  .btn-back svg{width:18px;height:18px;transition:transform .25s var(--ease);}
+  .btn-back:hover svg{transform:translateX(-4px);}
+
+  /* ---------- navbar ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,246,239,.78);
+    backdrop-filter:saturate(140%) blur(14px);
+    -webkit-backdrop-filter:saturate(140%) blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s,box-shadow .3s,background .3s;
+  }
+  header.nav.scrolled{border-bottom-color:var(--line);box-shadow:0 6px 24px -18px rgba(59,45,39,.5);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px;}
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:"Fraunces",serif;font-weight:600;font-size:1.35rem;letter-spacing:-.02em;}
+  .brand .mark{width:38px;height:38px;border-radius:12px;background:var(--primary);display:grid;place-items:center;box-shadow:0 8px 18px -8px rgba(199,92,54,.7);flex:none;}
+  .brand .mark svg{width:22px;height:22px;}
+  .brand b{color:var(--primary-deep);font-weight:600;}
+  nav.links{display:flex;align-items:center;gap:.35rem;}
+  nav.links a{
+    padding:.55rem .9rem;border-radius:999px;font-weight:500;font-size:.95rem;color:var(--ink-soft);
+    transition:color .2s,background .2s;position:relative;
+  }
+  nav.links a:hover{color:var(--ink);background:rgba(225,118,79,.08);}
+  nav.links a.active{color:var(--primary-deep);background:var(--primary-soft);font-weight:700;}
+  .nav-cta{margin-left:.5rem;}
+  .burger{
+    display:none;width:46px;height:46px;border-radius:13px;border:1px solid var(--line);background:#fff;
+    cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+  }
+  .burger span{width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s var(--ease),opacity .2s;}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  /* ---------- pages ---------- */
+  main{position:relative;z-index:2;}
+  .page{display:none;}
+  .page.active{display:block;animation:pageIn .5s var(--ease);}
+  @keyframes pageIn{from{opacity:0;}to{opacity:1;}}
+  section.block{padding:72px 0;}
+  .section-head{max-width:600px;margin:0 auto 48px;text-align:center;}
+  .section-head h2{font-size:clamp(2rem,4.4vw,3rem);margin-bottom:.6rem;}
+  .section-head .lead{margin:0 auto;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 36px;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:500;margin-bottom:1.2rem;}
+  .hero h1 .accent{color:var(--primary);font-style:italic;font-weight:400;}
+  .hero p.lead{font-size:1.15rem;max-width:46ch;margin-bottom:2rem;}
+  .hero-cta{display:flex;gap:.9rem;flex-wrap:wrap;}
+  .hero-trust{margin-top:2rem;display:flex;align-items:center;gap:1.4rem;color:var(--ink-soft);font-size:.92rem;flex-wrap:wrap;}
+  .hero-trust .dot{display:inline-flex;align-items:center;gap:.45rem;}
+  .hero-trust .dot::before{content:"";width:8px;height:8px;border-radius:50%;}
+  .hero-trust .d1::before{background:var(--primary);}
+  .hero-trust .d2::before{background:var(--sage);}
+  .hero-trust .d3::before{background:var(--gold);}
+  .hero-art{position:relative;display:grid;place-items:center;}
+  .hero-art .ring{
+    position:absolute;width:108%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 50% 40%, #fff, var(--surface-soft));
+    box-shadow:var(--shadow-lg);
+  }
+  .hero-art .float-card{
+    position:absolute;background:#fff;border:1px solid var(--line-soft);border-radius:16px;
+    padding:.7rem 1rem;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:.6rem;
+    font-size:.86rem;font-weight:700;z-index:3;
+  }
+  .hero-art .float-card .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;}
+  .hero-art .fc-1{top:6%;left:-4%;animation:bob 5s ease-in-out infinite;}
+  .hero-art .fc-2{bottom:10%;right:-6%;animation:bob 6s ease-in-out infinite .6s;}
+  .hero-art svg.illus{position:relative;z-index:2;width:min(420px,90%);filter:drop-shadow(0 24px 40px rgba(199,92,54,.18));}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
+
+  /* ---------- cards grid ---------- */
+  .grid{display:grid;gap:24px;}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  .card{
+    background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r-lg);
+    padding:30px;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s;
+    display:flex;flex-direction:column;position:relative;overflow:hidden;
+  }
+  .card.link{cursor:pointer;}
+  .card.link:hover{transform:translateY(-7px);box-shadow:var(--shadow-md);border-color:#e7d8c7;}
+  .card .ic-badge{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:20px;}
+  .card .ic-badge svg{width:28px;height:28px;}
+  .ic-clay{background:var(--primary-soft);color:var(--primary-deep);}
+  .ic-sage{background:var(--sage-soft);color:var(--sage-deep);}
+  .ic-gold{background:var(--gold-soft);color:#9a7320;}
+  .card h3{font-size:1.4rem;margin-bottom:.5rem;}
+  .card .age-tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--sage-deep);background:var(--sage-soft);padding:.25rem .7rem;border-radius:999px;margin-bottom:.9rem;width:max-content;}
+  .card p{color:var(--ink-soft);margin:.2rem 0 1.2rem;font-size:.98rem;}
+  .feat-list{list-style:none;padding:0;margin:0 0 1.4rem;display:flex;flex-direction:column;gap:.55rem;}
+  .feat-list li{display:flex;align-items:center;gap:.6rem;font-size:.95rem;color:var(--ink);}
+  .feat-list li svg{width:17px;height:17px;color:var(--sage-deep);flex:none;}
+  .card .more{margin-top:auto;display:inline-flex;align-items:center;gap:.45rem;font-weight:700;color:var(--primary-deep);font-size:.95rem;}
+  .card .more svg{width:16px;height:16px;transition:transform .25s var(--ease);}
+  .card.link:hover .more svg{transform:translateX(4px);}
+  .card-accent{position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;background:var(--primary-soft);opacity:.5;z-index:0;}
+  .card>*{position:relative;z-index:1;}
+
+  /* ---------- quote band ---------- */
+  .quote-band{
+    background:linear-gradient(135deg,var(--sage-deep),var(--sage));
+    border-radius:var(--r-xl);padding:64px 56px;text-align:center;color:#fff;position:relative;overflow:hidden;
+    box-shadow:var(--shadow-md);
+  }
+  .quote-band::before,.quote-band::after{content:"";position:absolute;border-radius:50%;}
+  .quote-band::before{width:240px;height:240px;background:rgba(255,255,255,.07);top:-90px;left:-60px;}
+  .quote-band::after{width:300px;height:300px;background:rgba(231,178,76,.18);bottom:-130px;right:-80px;}
+  .quote-band .qmark{font-family:"Fraunces",serif;font-size:5rem;line-height:.4;color:var(--gold);display:block;margin-bottom:.4rem;position:relative;}
+  .quote-band p{font-family:"Fraunces",serif;font-style:italic;font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:400;max-width:24ch;margin:0 auto;position:relative;line-height:1.3;}
+  .quote-band .eyebrow{color:#fff;justify-content:center;}
+  .quote-band .eyebrow::before{background:var(--gold);}
+
+  /* ---------- detail page ---------- */
+  .detail-hero{padding:48px 0 8px;}
+  .detail-hero .age-tag{margin-bottom:1rem;}
+  .detail-hero h1{font-size:clamp(2.2rem,5vw,3.4rem);max-width:18ch;margin:.4rem 0 1rem;}
+  .detail-hero .lead{font-size:1.12rem;max-width:54ch;}
+  .detail-body{padding:24px 0 72px;}
+  .detail-cols{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start;}
+  .detail-section{margin-bottom:34px;}
+  .detail-section h3{font-size:1.45rem;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem;}
+  .detail-section h3 .n{width:30px;height:30px;border-radius:9px;background:var(--primary-soft);color:var(--primary-deep);display:grid;place-items:center;font-family:"DM Sans";font-size:.9rem;font-weight:700;flex:none;}
+  .check-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.85rem;}
+  .check-list li{display:flex;gap:.8rem;font-size:1rem;color:var(--ink);background:var(--surface);border:1px solid var(--line-soft);padding:.85rem 1.1rem;border-radius:14px;box-shadow:var(--shadow-sm);}
+  .check-list li svg{width:20px;height:20px;color:var(--sage-deep);flex:none;margin-top:1px;}
+  .num-list{counter-reset:step;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.85rem;}
+  .num-list li{display:flex;gap:.9rem;font-size:1rem;align-items:flex-start;}
+  .num-list li::before{counter-increment:step;content:counter(step);width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;font-size:.85rem;display:grid;place-items:center;flex:none;}
+  .tip-box{background:var(--gold-soft);border:1px solid #f2dca6;border-radius:var(--r);padding:24px;}
+  .tip-box .tip-head{display:flex;align-items:center;gap:.55rem;font-weight:700;color:#9a7320;margin-bottom:.6rem;}
+  .tip-box .tip-head svg{width:20px;height:20px;}
+  .tip-box p{margin:0;color:#7a5a13;font-size:.96rem;}
+  .warn-box{background:#FCEBE4;border:1px solid #f3c9b6;border-radius:var(--r);padding:24px;margin-top:18px;}
+  .warn-box .tip-head{display:flex;align-items:center;gap:.55rem;font-weight:700;color:var(--primary-deep);margin-bottom:.6rem;}
+  .warn-box .tip-head svg{width:20px;height:20px;}
+  .warn-box p{margin:0;color:#9c4a2c;font-size:.96rem;}
+  .side-card{position:sticky;top:96px;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:26px;box-shadow:var(--shadow-sm);}
+  .side-card h4{font-family:"DM Sans";font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-bottom:1rem;}
+  .side-card .pill-link{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.7rem .9rem;border-radius:12px;font-weight:500;color:var(--ink);transition:background .2s,color .2s;margin:.2rem 0;cursor:pointer;}
+  .side-card .pill-link svg{width:16px;height:16px;color:var(--ink-soft);}
+  .side-card .pill-link:hover{background:var(--primary-soft);color:var(--primary-deep);}
+  .side-card .pill-link:hover svg{color:var(--primary-deep);}
+
+  /* recipe detail specifics */
+  .recipe-meta{display:flex;gap:.7rem;flex-wrap:wrap;margin:1rem 0 0;}
+  .recipe-meta .meta{display:inline-flex;align-items:center;gap:.45rem;background:var(--surface);border:1px solid var(--line-soft);padding:.5rem .85rem;border-radius:999px;font-size:.86rem;font-weight:500;box-shadow:var(--shadow-sm);}
+  .recipe-meta .meta svg{width:16px;height:16px;color:var(--primary-deep);}
+
+  /* ---------- recipe list ---------- */
+  .recipe-list{display:flex;flex-direction:column;gap:14px;max-width:760px;margin:0 auto;}
+  .recipe-row{
+    display:flex;align-items:center;gap:18px;background:var(--surface);border:1px solid var(--line-soft);
+    border-radius:var(--r);padding:18px 22px;box-shadow:var(--shadow-sm);cursor:pointer;
+    transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s;
+  }
+  .recipe-row:hover{transform:translateX(6px);box-shadow:var(--shadow-md);border-color:#e7d8c7;}
+  .recipe-row .r-ic{width:52px;height:52px;border-radius:14px;background:var(--primary-soft);display:grid;place-items:center;flex:none;font-size:1.5rem;}
+  .recipe-row .r-body{flex:1;}
+  .recipe-row .r-body h4{font-size:1.2rem;margin-bottom:.15rem;}
+  .recipe-row .r-body p{margin:0;color:var(--ink-soft);font-size:.92rem;}
+  .recipe-row .r-arrow{color:var(--primary-deep);transition:transform .25s var(--ease);}
+  .recipe-row:hover .r-arrow{transform:translateX(4px);}
+
+  /* ---------- quotes grid ---------- */
+  .quotes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .q-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:34px 30px;box-shadow:var(--shadow-sm);position:relative;transition:transform .3s var(--ease),box-shadow .3s var(--ease);overflow:hidden;}
+  .q-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);}
+  .q-card .big-q{font-family:"Fraunces",serif;font-size:3.4rem;line-height:.6;color:var(--primary-soft);position:absolute;top:18px;right:22px;}
+  .q-card p{font-family:"Fraunces",serif;font-style:italic;font-size:1.28rem;font-weight:400;line-height:1.34;color:var(--ink);position:relative;margin:.5rem 0 1.4rem;}
+  .q-card .by{display:flex;align-items:center;gap:.55rem;color:var(--ink-soft);font-size:.85rem;font-weight:700;letter-spacing:.04em;}
+  .q-card .by .heart{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;}
+  .q-card:nth-child(3n+1) .by .heart{background:var(--primary);}
+  .q-card:nth-child(3n+2) .by .heart{background:var(--sage);}
+  .q-card:nth-child(3n) .by .heart{background:var(--gold);}
+  .q-card:nth-child(3n+1) .big-q{color:var(--primary-soft);}
+  .q-card:nth-child(3n+2) .big-q{color:var(--sage-soft);}
+  .q-card:nth-child(3n) .big-q{color:var(--gold-soft);}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:stretch;}
+  .form-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:38px;box-shadow:var(--shadow-md);}
+  .field{margin-bottom:20px;}
+  .field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:.5rem;color:var(--ink);}
+  .field input,.field textarea{
+    width:100%;padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:14px;background:var(--surface-soft);
+    font-family:inherit;font-size:1rem;color:var(--ink);transition:border-color .2s,box-shadow .2s,background .2s;resize:vertical;
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(225,118,79,.12);}
+  .field .err{color:var(--primary-deep);font-size:.82rem;margin-top:.4rem;display:none;}
+  .field.invalid .err{display:block;}
+  .field.invalid input,.field.invalid textarea{border-color:var(--primary);}
+  .form-note{font-size:.84rem;color:var(--ink-soft);margin-top:.4rem;}
+  .form-success{display:none;background:var(--sage-soft);border:1px solid #bcd9c5;border-radius:14px;padding:1rem 1.2rem;color:var(--sage-deep);font-weight:500;align-items:center;gap:.6rem;margin-bottom:18px;}
+  .form-success.show{display:flex;animation:pageIn .4s var(--ease);}
+  .form-success svg{width:22px;height:22px;flex:none;}
+  .contact-side{display:flex;flex-direction:column;gap:18px;}
+  .contact-info{background:linear-gradient(150deg,var(--primary),var(--primary-deep));border-radius:var(--r-lg);padding:34px;color:#fff;box-shadow:var(--shadow-md);position:relative;overflow:hidden;flex:1;}
+  .contact-info::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.1);bottom:-80px;right:-50px;}
+  .contact-info h3{color:#fff;font-size:1.5rem;margin-bottom:1.4rem;position:relative;}
+  .info-row{display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem;position:relative;font-size:.98rem;}
+  .info-row .ir-ic{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none;}
+  .info-row .ir-ic svg{width:20px;height:20px;}
+  .info-row span small{display:block;opacity:.8;font-size:.78rem;font-weight:400;}
+  .info-row span b{font-weight:700;}
+  .socials{display:flex;gap:.7rem;margin-top:1.6rem;position:relative;}
+  .socials a{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;transition:background .2s,transform .2s;}
+  .socials a:hover{background:rgba(255,255,255,.28);transform:translateY(-2px);}
+  .socials a svg{width:20px;height:20px;}
+
+  /* ---------- footer ---------- */
+  footer{background:#2E231F;color:#E9DDD3;margin-top:24px;position:relative;z-index:2;}
+  .footer-top{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:40px;padding:64px 0 44px;}
+  footer .brand{color:#fff;margin-bottom:1rem;}
+  footer .brand b{color:var(--gold);}
+  footer .f-about{color:#bcaea3;font-size:.95rem;max-width:34ch;}
+  footer h5{font-family:"DM Sans";font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:#9a8b7f;margin:0 0 1.2rem;font-weight:700;}
+  footer .f-links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.7rem;}
+  footer .f-links a{color:#cfc1b6;font-size:.96rem;transition:color .2s,padding .2s;width:max-content;}
+  footer .f-links a:hover{color:var(--gold);padding-left:4px;}
+  footer .f-contact .info-row{color:#cfc1b6;margin-bottom:.9rem;}
+  footer .f-contact .ir-ic{background:rgba(255,255,255,.08);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;color:#9a8b7f;font-size:.86rem;}
+  .footer-bottom .made{display:inline-flex;align-items:center;gap:.4rem;}
+  .footer-bottom .made svg{width:15px;height:15px;color:var(--primary);}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+  .reveal.is-visible{opacity:1;transform:none;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:24px;}
+    .hero-art{order:-1;max-width:380px;margin:0 auto;}
+    .detail-cols{grid-template-columns:1fr;}
+    .side-card{position:static;}
+    .contact-grid{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr 1fr;}
+    footer .f-about-col{grid-column:1 / -1;}
+  }
+  @media (max-width:820px){
+    nav.links{
+      position:fixed;top:74px;left:0;right:0;
+      background:rgba(251,246,239,.97);backdrop-filter:blur(14px);
+      flex-direction:column;align-items:stretch;gap:.3rem;padding:18px 24px 26px;
+      border-bottom:1px solid var(--line);box-shadow:var(--shadow-md);
+      transform:translateY(-130%);opacity:0;visibility:hidden;transition:transform .35s var(--ease),opacity .25s;
+    }
+    nav.links.open{transform:translateY(0);opacity:1;visibility:visible;}
+    nav.links a{padding:.85rem 1rem;font-size:1.05rem;}
+    .nav-cta{margin:.4rem 0 0;justify-content:center;}
+    .burger{display:flex;}
+  }
+  @media (max-width:760px){
+    .grid-3,.quotes-grid{grid-template-columns:1fr;}
+    .grid-2{grid-template-columns:1fr;}
+    section.block{padding:54px 0;}
+    .quote-band{padding:48px 28px;}
+    .quotes-grid{gap:16px;}
+    .footer-top{grid-template-columns:1fr;gap:28px;}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 18px;}
+    .form-card{padding:26px;}
+    .card{padding:24px;}
+    .hero-art .fc-1{left:0;}
+    .hero-art .fc-2{right:0;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#/utama" class="brand" aria-label="BabyClick laman utama">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20c-5-3.4-8-6.4-8-10a4 4 0 0 1 8-1.6A4 4 0 0 1 20 10c0 3.6-3 6.6-8 10z" fill="#FBE7DD"/></svg></span>
+      Baby<b>Click</b>
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="#/utama" data-route="utama">Utama</a>
+      <a href="#/maklumat" data-route="maklumat">Maklumat</a>
+      <a href="#/makanan" data-route="makanan">Makanan</a>
+      <a href="#/penyakit" data-route="penyakit">Penyakit</a>
+      <a href="#/petikan" data-route="petikan">Petikan</a>
+      <a href="#/hubungi" class="btn btn-primary nav-cta" data-route="hubungi">Hubungi Kami</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ===================== UTAMA / HOME ===================== -->
+  <section class="page" data-page="utama">
+    <div class="wrap hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow reveal">Panduan Penjagaan Bayi</span>
+          <h1 class="reveal">Selamat datang ke <span class="accent">BabyClick</span></h1>
+          <p class="lead reveal">Rakan setia anda dalam perjalanan keibubapaan. Maklumat dipercayai tentang tumbesaran, pemakanan dan kesihatan bayi, semuanya di satu tempat.</p>
+          <div class="hero-cta reveal">
+            <a href="#/maklumat" class="btn btn-primary">Mula Terokai
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#/makanan" class="btn btn-ghost">Idea Makanan</a>
+          </div>
+          <div class="hero-trust reveal">
+            <span class="dot d1">Tumbesaran</span>
+            <span class="dot d2">Pemakanan</span>
+            <span class="dot d3">Kesihatan</span>
+          </div>
+        </div>
+        <div class="hero-art reveal">
+          <div class="ring"></div>
+          <div class="float-card fc-1"><span class="ic ic-sage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 0 0 2 2h7M3 7l9 6 9-6M21 7v6"/></svg></span>Panduan setiap fasa</div>
+          <div class="float-card fc-2"><span class="ic ic-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg></span>Dibuat dengan kasih</div>
+          <svg class="illus" viewBox="0 0 440 420" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1916A"/><stop offset="1" stop-color="#E1764F"/></linearGradient></defs>
+            <path d="M210 28C300 18 410 70 412 175C414 280 340 360 230 388C120 416 36 350 30 240C24 130 120 38 210 28Z" fill="#FBE7DD"/>
+            <path d="M120 300 C70 250 78 150 165 120" fill="none" stroke="#6FA384" stroke-width="16" stroke-linecap="round" opacity="0.9"/>
+            <path d="M150 365 C150 282 185 235 235 235 C300 235 320 300 318 365 Z" fill="url(#hg)"/>
+            <circle cx="222" cy="168" r="52" fill="url(#hg)"/>
+            <circle cx="222" cy="118" r="20" fill="#C75C36"/>
+            <path d="M250 320 C250 280 278 258 308 262 C336 266 348 300 338 332 C330 356 286 360 262 348 Z" fill="#F7E3DA"/>
+            <circle cx="300" cy="262" r="33" fill="#FCEFE8"/>
+            <circle cx="312" cy="268" r="6" fill="#F1A98C" opacity="0.7"/>
+            <path d="M300 230 q6 -10 14 -4" fill="none" stroke="#C75C36" stroke-width="4" stroke-linecap="round"/>
+            <path d="M168 78 c-10 -16 -36 -6 -28 14 c5 14 28 26 28 26 c0 0 23 -12 28 -26 c8 -20 -18 -30 -28 -14 Z" fill="#E7B24C"/>
+            <circle cx="360" cy="150" r="6" fill="#6FA384"/>
+            <circle cx="96" cy="160" r="5" fill="#E7B24C"/>
+            <g stroke="#E1764F" stroke-width="4" stroke-linecap="round"><path d="M372 210 h14 M379 203 v14"/></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Akses Pantas -->
+    <section class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow reveal" style="justify-content:center;">Akses Pantas</span>
+          <h2 class="reveal">Semua yang anda perlukan</h2>
+          <p class="lead reveal">Pilih topik untuk mula. Setiap bahagian disusun mudah untuk ibu bapa yang sibuk.</p>
+        </div>
+        <div class="grid grid-3">
+          <a href="#/maklumat" class="card link reveal">
+            <span class="card-accent"></span>
+            <span class="ic-badge ic-clay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h7v18H6a2 2 0 0 1-2-2zM13 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg></span>
+            <h3>Maklumat Bayi</h3>
+            <p>Pelajari setiap peringkat tumbesaran dan perkembangan bayi anda dari lahir hingga tiga tahun.</p>
+            <span class="more">Lihat panduan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a href="#/makanan" class="card link reveal">
+            <span class="card-accent" style="background:var(--sage-soft);"></span>
+            <span class="ic-badge ic-sage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 8 0 0 0 18 0zM12 3v8M8 4v5M16 4v5"/></svg></span>
+            <h3>Makanan Bayi</h3>
+            <p>Idea makanan sihat dan lazat untuk si manja anda, lengkap dengan resipi mudah disediakan.</p>
+            <span class="more">Lihat resipi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a href="#/penyakit" class="card link reveal">
+            <span class="card-accent" style="background:var(--gold-soft);"></span>
+            <span class="ic-badge ic-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>
+            <h3>Penyakit Bayi</h3>
+            <p>Kenali penyakit biasa, simptom yang perlu diawasi dan cara penjagaan yang betul di rumah.</p>
+            <span class="more">Lihat penjagaan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote of the day -->
+    <section class="block" style="padding-top:0;">
+      <div class="wrap">
+        <div class="quote-band reveal">
+          <span class="eyebrow">Petikan Hari Ini</span>
+          <span class="qmark">&ldquo;</span>
+          <p>Kepada dunia, anda hanyalah seorang ibu. Tetapi kepada bayi anda, anda adalah seluruh dunianya.</p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===================== MAKLUMAT ===================== -->
+  <section class="page" data-page="maklumat">
+    <section class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow reveal" style="justify-content:center;">Maklumat Bayi</span>
+          <h2 class="reveal">Panduan tumbesaran bayi</h2>
+          <p class="lead reveal">Panduan berguna untuk setiap fasa pertumbuhan dan perkembangan bayi anda.</p>
+        </div>
+        <div class="grid grid-3" id="maklumatCards"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===================== MAKANAN ===================== -->
+  <section class="page" data-page="makanan">
+    <section class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow reveal" style="justify-content:center;">Makanan Bayi</span>
+          <h2 class="reveal">Idea makanan sihat</h2>
+          <p class="lead reveal">Makanan berkhasiat untuk si manja anda. Mula dengan pilihan popular di bawah.</p>
+        </div>
+        <div class="grid grid-3" id="makananCards"></div>
+        <div style="text-align:center;margin-top:40px;" class="reveal">
+          <a href="#/resipi" class="btn btn-primary">Lihat Semua Resipi
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===================== RESIPI LAIN ===================== -->
+  <section class="page" data-page="resipi">
+    <section class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow reveal" style="justify-content:center;">Resipi Lain</span>
+          <h2 class="reveal">Resipi sihat untuk bayi</h2>
+          <p class="lead reveal">Resipi yang sihat dan lezat, sesuai untuk memperkenalkan rasa baharu kepada bayi anda.</p>
+        </div>
+        <div class="recipe-list" id="recipeList"></div>
+        <div style="text-align:center;margin-top:34px;" class="reveal">
+          <a href="#/makanan" class="btn-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            Kembali ke Makanan
+          </a>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===================== PENYAKIT ===================== -->
+  <section class="page" data-page="penyakit">
+    <section class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow reveal" style="justify-content:center;">Penyakit Biasa Bayi</span>
+          <h2 class="reveal">Kenali dan jaga dengan tepat</h2>
+          <p class="lead reveal">Ketahui tentang penyakit biasa pada bayi dan cara penjagaan yang betul di rumah.</p>
+        </div>
+        <div class="grid grid-2" id="penyakitCards"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===================== PETIKAN ===================== -->
+  <section class="page" data-page="petikan">
+    <section class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow reveal" style="justify-content:center;">Petikan Ibu &amp; Bayi</span>
+          <h2 class="reveal">Untuk semua ibu hebat</h2>
+          <p class="lead reveal">Peringatan kecil yang penuh makna untuk menemani hari anda.</p>
+        </div>
+        <div class="quotes-grid" id="quotesGrid"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===================== HUBUNGI ===================== -->
+  <section class="page" data-page="hubungi">
+    <section class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow reveal" style="justify-content:center;">Hubungi Kami</span>
+          <h2 class="reveal">Kami ingin mendengar daripada anda</h2>
+          <p class="lead reveal">Ada soalan atau cadangan? Hantarkan mesej dan kami akan membalas secepat mungkin.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="form-card reveal">
+            <div class="form-success" id="formSuccess">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Terima kasih! Mesej anda telah dihantar.
+            </div>
+            <div class="field" id="f-nama">
+              <label for="nama">Nama</label>
+              <input type="text" id="nama" placeholder="Nama penuh anda" autocomplete="name">
+              <div class="err">Sila masukkan nama anda.</div>
+            </div>
+            <div class="field" id="f-emel">
+              <label for="emel">E-mel</label>
+              <input type="email" id="emel" placeholder="nama@contoh.com" autocomplete="email">
+              <div class="err">Sila masukkan e-mel yang sah.</div>
+            </div>
+            <div class="field" id="f-mesej">
+              <label for="mesej">Mesej</label>
+              <textarea id="mesej" rows="5" placeholder="Tuliskan mesej anda di sini..."></textarea>
+              <div class="err">Sila tuliskan mesej anda.</div>
+            </div>
+            <button class="btn btn-primary" id="sendBtn" style="width:100%;justify-content:center;">Hantar Mesej
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
+            </button>
+            <p class="form-note">Borang ini berfungsi di hadapan pengguna sahaja. Sambungkan ke perkhidmatan seperti Formspree untuk menerima mesej sebenar.</p>
+          </div>
+          <div class="contact-side reveal">
+            <div class="contact-info">
+              <h3>Maklumat Hubungan</h3>
+              <div class="info-row">
+                <span class="ir-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+                <span><small>E-mel</small><b>babyclick@gmail.com</b></span>
+              </div>
+              <div class="info-row">
+                <span class="ir-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+                <span><small>Telefon</small><b>03-XXXX XXXX</b></span>
+              </div>
+              <div class="info-row">
+                <span class="ir-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                <span><small>Lokasi</small><b>Malaysia</b></span>
+              </div>
+              <div class="socials">
+                <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+                <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+                <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.5c-.1.2-.3.3-.1.6.1.3.6 1 1.3 1.6.9.8 1.6 1 1.9 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.6-.1 1.1z"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===================== DETAIL (dynamic) ===================== -->
+  <section class="page" data-page="detail" id="detailPage"></section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap footer-top">
+    <div class="f-about-col">
+      <a href="#/utama" class="brand">
+        <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20c-5-3.4-8-6.4-8-10a4 4 0 0 1 8-1.6A4 4 0 0 1 20 10c0 3.6-3 6.6-8 10z" fill="#FBE7DD"/></svg></span>
+        Baby<b>Click</b>
+      </a>
+      <p class="f-about">Panduan dipercayai untuk ibu dan bayi. Kami berkongsi maklumat tumbesaran, pemakanan dan kesihatan yang mudah difahami.</p>
+    </div>
+    <div>
+      <h5>Pautan</h5>
+      <ul class="f-links">
+        <li><a href="#/utama">Utama</a></li>
+        <li><a href="#/maklumat">Maklumat</a></li>
+        <li><a href="#/makanan">Makanan</a></li>
+        <li><a href="#/penyakit">Penyakit</a></li>
+        <li><a href="#/petikan">Petikan</a></li>
+        <li><a href="#/hubungi">Hubungi Kami</a></li>
+      </ul>
+    </div>
+    <div class="f-contact">
+      <h5>Hubungi</h5>
+      <div class="info-row"><span class="ir-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><b>babyclick@gmail.com</b></span></div>
+      <div class="info-row"><span class="ir-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span><b>03-XXXX XXXX</b></span></div>
+      <div class="info-row"><span class="ir-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span><b>Malaysia</b></span></div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; 2026 BabyClick. Hak cipta terpelihara.</span>
+    <span class="made">Dibina dengan <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg> untuk ibu bapa Malaysia</span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   DATA
+============================================================ */
+const ICON = {
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+  bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',
+  age:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 4-12.7C15 11 13 11 13 8c0-2-1-4-3-5 .5 3-2 4-3 7a7 7 0 0 0 5 12z"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg>'
+};
+
+const infoData = {
+  "0-6":{
+    icon:'ic-clay', emoji:'🍼', age:'0 – 6 Bulan',
+    title:'0 hingga 6 Bulan',
+    highlights:['Penyusuan','Tidur','Imunisasi'],
+    summary:'Fasa penyusuan, tidur dan imunisasi.',
+    intro:'Enam bulan pertama dipenuhi tumbesaran yang pesat. Fokus utama ialah pemakanan yang betul, waktu tidur yang cukup dan jadual imunisasi yang lengkap.',
+    sections:[
+      {h:'Penyusuan',items:['Susu ibu mengandungi semua nutrien yang diperlukan bayi.','Susukan mengikut permintaan, biasanya 8 hingga 12 kali sehari.','Pastikan bayi melekap dengan betul untuk penyusuan yang selesa.','Sendawakan bayi selepas setiap sesi menyusu.']},
+      {h:'Tidur',items:['Bayi baru lahir tidur antara 14 hingga 17 jam sehari.','Baringkan bayi dalam keadaan menelentang semasa tidur.','Elakkan bantal dan mainan lembut di dalam katil bayi.']},
+      {h:'Imunisasi',items:['Ikuti jadual imunisasi kebangsaan yang ditetapkan.','Vaksin penting untuk melindungi bayi daripada penyakit berjangkit.','Rekodkan setiap suntikan dalam buku kesihatan bayi.']}
+    ],
+    tip:'Sentuhan kulit ke kulit membantu mengeratkan ikatan dan menstabilkan suhu badan bayi.'
+  },
+  "6-12":{
+    icon:'ic-sage', emoji:'🥣', age:'6 – 12 Bulan',
+    title:'6 hingga 12 Bulan',
+    highlights:['Makanan pejal','Kemahiran motor','Aktiviti'],
+    summary:'Mula makanan pejal dan perkembangan motor.',
+    intro:'Bayi mula meneroka makanan pejal dan menunjukkan perkembangan motor yang ketara seperti duduk dan merangkak.',
+    sections:[
+      {h:'Makanan Pejal',items:['Mula dengan makanan lembut seperti puree buah dan sayur.','Perkenalkan satu jenis makanan baharu setiap beberapa hari.','Teruskan penyusuan bersama makanan pejal.']},
+      {h:'Kemahiran Motor',items:['Bayi mula duduk tanpa sokongan dan merangkak.','Galakkan bayi memegang objek untuk melatih jari.','Sediakan ruang lantai yang selamat untuk bergerak.']},
+      {h:'Aktiviti',items:['Bermain cak-cak melatih ingatan bayi.','Bacakan buku bergambar untuk perkembangan bahasa.','Nyanyikan lagu untuk merangsang pendengaran.']}
+    ],
+    tip:'Biarkan bayi menyentuh dan meneroka makanan sendiri untuk membina keyakinan makan.'
+  },
+  "1-3":{
+    icon:'ic-gold', emoji:'🧸', age:'1 – 3 Tahun',
+    title:'1 hingga 3 Tahun',
+    highlights:['Tumbesaran','Komunikasi','Tingkah laku'],
+    summary:'Bahasa, kemandirian dan tingkah laku.',
+    intro:'Fasa kanak-kanak kecil dipenuhi rasa ingin tahu, perkembangan bahasa yang pantas dan permulaan kemandirian.',
+    sections:[
+      {h:'Tumbesaran',items:['Kanak-kanak mula berjalan dan berlari dengan yakin.','Berat dan tinggi badan meningkat secara berperingkat.','Pastikan pemakanan seimbang untuk tenaga harian.']},
+      {h:'Komunikasi',items:['Perbendaharaan kata berkembang pesat setiap bulan.','Galakkan anak menyebut nama objek di sekeliling.','Beri tindak balas positif terhadap setiap percubaan bercakap.']},
+      {h:'Tingkah Laku',items:['Tetapkan rutin harian yang konsisten.','Puji tingkah laku baik untuk membentuk keyakinan.','Bersabar semasa anak menguji had dan emosi.']}
+    ],
+    tip:'Rutin yang tetap memberi rasa selamat dan membantu kanak-kanak belajar dengan lebih baik.'
+  }
+};
+
+const illnessData = {
+  "demam":{
+    icon:'ic-clay', title:'Demam', tagline:'Tanda badan sedang melawan jangkitan.',
+    intro:'Demam adalah respons biasa apabila badan bayi melawan jangkitan. Ia bukan satu penyakit, tetapi simptom bahawa sistem badan sedang bertindak balas.',
+    symptoms:['Suhu badan melebihi 38°C.','Bayi kelihatan lesu atau rewel.','Hilang selera makan.','Kulit terasa panas apabila disentuh.'],
+    care:['Beri banyak cecair seperti susu ibu atau air.','Pakaikan pakaian yang nipis dan selesa.','Pantau suhu badan secara berkala.','Berikan ubat penurun demam mengikut nasihat doktor.'],
+    warning:'Dapatkan rawatan segera jika suhu melebihi 39°C, bayi sukar bernafas, atau demam berterusan lebih daripada tiga hari.'
+  },
+  "batuk":{
+    icon:'ic-sage', title:'Batuk & Selesema', tagline:'Jangkitan saluran pernafasan yang biasa.',
+    intro:'Batuk dan selesema biasanya disebabkan oleh virus dan akan pulih dengan sendirinya dalam beberapa hari dengan penjagaan yang betul.',
+    symptoms:['Hidung berair atau tersumbat.','Batuk kering atau berkahak.','Bersin yang kerap.','Bayi rewel kerana rasa tidak selesa.'],
+    care:['Pastikan bayi mendapat rehat yang cukup.','Beri cecair tambahan untuk mengelakkan dehidrasi.','Gunakan penyembur garam untuk melegakan hidung tersumbat.','Tinggikan sedikit kepala bayi semasa tidur.'],
+    warning:'Jumpa doktor jika bayi sukar bernafas, mengalami demam tinggi, atau gejala bertambah teruk selepas seminggu.'
+  },
+  "ruam":{
+    icon:'ic-gold', title:'Ruam Lampin', tagline:'Kerengsaan kulit di kawasan lampin.',
+    intro:'Ruam lampin berlaku apabila kulit bayi terlalu lama bersentuhan dengan lembapan atau geseran daripada lampin.',
+    symptoms:['Kulit kemerahan di kawasan lampin.','Kawasan terjejas kelihatan bengkak.','Bayi tidak selesa semasa pertukaran lampin.','Kulit terasa panas atau lembut.'],
+    care:['Tukar lampin dengan kerap dan segera apabila basah.','Bersihkan kawasan dengan air suam dan keringkan dengan lembut.','Sapukan krim pelindung yang sesuai untuk bayi.','Biarkan kulit terdedah kepada udara seketika.'],
+    warning:'Rujuk doktor jika ruam tidak hilang selepas beberapa hari atau timbul lepuh, nanah dan tanda jangkitan.'
+  },
+  "cirit":{
+    icon:'ic-clay', title:'Cirit-Birit', tagline:'Najis cair yang lebih kerap daripada biasa.',
+    intro:'Cirit-birit boleh menyebabkan kehilangan cecair dengan cepat, jadi pengambilan air dan susu amat penting untuk mengelakkan dehidrasi.',
+    symptoms:['Najis cair dan lebih kerap.','Bayi kelihatan letih atau lesu.','Kekerapan membuang air kecil berkurangan.','Kadangkala disertai muntah.'],
+    care:['Teruskan penyusuan untuk menggantikan cecair yang hilang.','Berikan larutan rehidrasi oral jika disarankan doktor.','Elakkan makanan bergula atau berlemak.','Pastikan tangan dan peralatan sentiasa bersih.'],
+    warning:'Dapatkan bantuan segera jika terdapat tanda dehidrasi, najis berdarah, atau cirit-birit berterusan lebih daripada dua hari.'
+  }
+};
+
+const recipeData = {
+  "cereal":{emoji:'🌾',title:'Cereal Beras',tagline:'Mudah dihadam dan sesuai sebagai makanan pertama bayi.',age:'6 bulan ke atas',time:'10 minit',back:'#/makanan',backLabel:'Kembali ke Makanan',
+    ingredients:['2 sudu besar tepung beras','120 ml susu ibu atau air','Sedikit buah lecek (pilihan)'],
+    steps:['Masak air sehingga mendidih, kemudian perlahankan api.','Masukkan tepung beras sedikit demi sedikit sambil dikacau.','Kacau sehingga sebati dan tiada ketulan, kira-kira 5 minit.','Biarkan sejuk hingga suam sebelum disuap kepada bayi.'],
+    tip:'Mulakan dengan tekstur yang cair, kemudian pekatkan secara beransur-ansur mengikut kesediaan bayi.'},
+  "pisang":{emoji:'🍌',title:'Puree Pisang',tagline:'Kaya nutrien dan memberi tenaga segera.',age:'6 bulan ke atas',time:'5 minit',back:'#/makanan',backLabel:'Kembali ke Makanan',
+    ingredients:['1 biji pisang masak','Sedikit susu ibu (pilihan)'],
+    steps:['Kupas pisang dan potong kecil.','Lecek pisang menggunakan garpu sehingga lembut.','Tambah sedikit susu ibu untuk tekstur yang lebih cair.','Sajikan dengan segera supaya warna kekal segar.'],
+    tip:'Pilih pisang yang benar-benar masak kerana ia lebih lembut dan manis secara semula jadi.'},
+  "lobak":{emoji:'🥕',title:'Puree Lobak Merah',tagline:'Tinggi vitamin A dan baik untuk penglihatan.',age:'6 bulan ke atas',time:'20 minit',back:'#/makanan',backLabel:'Kembali ke Makanan',
+    ingredients:['1 batang lobak merah','Air secukupnya untuk mengukus'],
+    steps:['Kupas dan potong lobak merah kepada kepingan kecil.','Kukus lobak selama 12 hingga 15 minit sehingga lembut.','Lenyek atau blend lobak sehingga halus.','Tambah air rebusan untuk melembutkan tekstur.'],
+    tip:'Simpan baki puree dalam bekas kecil dan bekukan untuk hidangan seterusnya.'},
+  "epal":{emoji:'🍎',title:'Puree Epal',tagline:'Manis semula jadi dan lembut untuk perut bayi.',age:'6 bulan ke atas',time:'15 minit',back:'#/resipi',backLabel:'Kembali ke Resipi',
+    ingredients:['1 biji epal','Air secukupnya'],
+    steps:['Kupas epal, buang biji dan potong kecil.','Rebus atau kukus sehingga lembut, kira-kira 10 minit.','Blend epal sehingga halus dan licin.','Sejukkan sehingga suam sebelum dihidangkan.'],
+    tip:'Epal merah biasanya lebih manis dan sesuai untuk bayi yang baru mula makan.'},
+  "labu":{emoji:'🎃',title:'Sup Labu',tagline:'Lembut, berkhasiat dan mudah ditelan.',age:'7 bulan ke atas',time:'25 minit',back:'#/resipi',backLabel:'Kembali ke Resipi',
+    ingredients:['100 g labu','Air secukupnya'],
+    steps:['Kupas labu dan potong kepada ketulan kecil.','Rebus labu sehingga benar-benar lembut.','Blend labu bersama sedikit air rebusan.','Kacau menjadi sup yang lembut dan suam.'],
+    tip:'Labu memberi rasa manis lembut yang biasanya digemari bayi.'},
+  "gandum":{emoji:'🥣',title:'Bubur Gandum',tagline:'Sumber tenaga dan serat yang baik.',age:'8 bulan ke atas',time:'15 minit',back:'#/resipi',backLabel:'Kembali ke Resipi',
+    ingredients:['3 sudu besar oat halus','150 ml susu ibu atau air','Sedikit buah lecek'],
+    steps:['Masak oat bersama susu atau air dengan api perlahan.','Kacau sehingga oat lembut dan pekat.','Tambah buah lecek untuk rasa dan nutrien tambahan.','Biarkan suam sebelum disuap kepada bayi.'],
+    tip:'Gunakan oat halus untuk tekstur yang lebih lembut bagi bayi.'},
+  "avokado":{emoji:'🥑',title:'Lecekan Avokado',tagline:'Kaya lemak sihat untuk perkembangan otak.',age:'6 bulan ke atas',time:'5 minit',back:'#/resipi',backLabel:'Kembali ke Resipi',
+    ingredients:['1/2 biji avokado masak','Sedikit susu ibu (pilihan)'],
+    steps:['Belah avokado dan keluarkan isinya.','Lecek isi avokado dengan garpu sehingga lembut.','Tambah susu ibu untuk tekstur yang lebih lembut.','Sajikan dengan segera supaya tidak berubah warna.'],
+    tip:'Avokado tidak perlu dimasak, menjadikannya pilihan pantas dan berkhasiat.'},
+  "keledek":{emoji:'🍠',title:'Puree Keledek Manis',tagline:'Manis, lembut dan tinggi serat.',age:'6 bulan ke atas',time:'25 minit',back:'#/resipi',backLabel:'Kembali ke Resipi',
+    ingredients:['1 biji keledek kecil','Air secukupnya'],
+    steps:['Kupas dan potong keledek kepada kepingan kecil.','Kukus sehingga lembut, kira-kira 15 minit.','Lenyek atau blend sehingga halus.','Tambah air untuk melembutkan tekstur jika perlu.'],
+    tip:'Keledek oren kaya dengan vitamin A dan sangat sesuai untuk bayi.'}
+};
+
+const quotes = [
+  'Seorang bayi mengisi ruang di hati yang anda tidak pernah tahu wujud.',
+  'Menjadi ibu adalah anugerah yang paling indah dalam hidup.',
+  'Kasih sayang seorang ibu tiada penghujungnya.',
+  'Setiap bayi membawa sinar dunia yang baharu.',
+  'Pelukan seorang ibu mampu menyembuhkan seribu resah.',
+  'Dalam setiap senyuman kecil, tersimpan sejuta harapan.'
+];
+
+const featuredRecipes = ['cereal','pisang','lobak'];
+const lainRecipes = ['epal','labu','gandum','avokado','keledek'];
+
+/* ============================================================
+   RENDER STATIC LISTS
+============================================================ */
+function buildMaklumat(){
+  const el = document.getElementById('maklumatCards');
+  el.innerHTML = Object.entries(infoData).map(([key,d])=>`
+    <a href="#/maklumat/${key}" class="card link reveal">
+      <span class="card-accent" style="background:${d.icon==='ic-sage'?'var(--sage-soft)':d.icon==='ic-gold'?'var(--gold-soft)':'var(--primary-soft)'};"></span>
+      <span class="ic-badge ${d.icon}" style="font-size:1.6rem;">${d.emoji}</span>
+      <span class="age-tag">${d.age}</span>
+      <h3>${d.title}</h3>
+      <ul class="feat-list">${d.highlights.map(h=>`<li>${ICON.check}${h}</li>`).join('')}</ul>
+      <span class="more">Baca Lagi ${ICON.arrow}</span>
+    </a>`).join('');
+}
+function buildMakanan(){
+  const el = document.getElementById('makananCards');
+  el.innerHTML = featuredRecipes.map(k=>{
+    const d = recipeData[k];
+    return `<a href="#/makanan/${k}" class="card link reveal">
+      <span class="card-accent" style="background:var(--sage-soft);"></span>
+      <span class="ic-badge ic-sage" style="font-size:1.7rem;">${d.emoji}</span>
+      <h3>${d.title}</h3>
+      <p>${d.tagline}</p>
+      <span class="more">Lihat resipi ${ICON.arrow}</span>
+    </a>`;
+  }).join('');
+}
+function buildRecipeList(){
+  const el = document.getElementById('recipeList');
+  el.innerHTML = lainRecipes.map(k=>{
+    const d = recipeData[k];
+    return `<a href="#/resipi/${k}" class="recipe-row reveal">
+      <span class="r-ic">${d.emoji}</span>
+      <span class="r-body"><h4>${d.title}</h4><p>${d.tagline}</p></span>
+      <span class="r-arrow">${ICON.arrow}</span>
+    </a>`;
+  }).join('');
+}
+function buildPenyakit(){
+  const el = document.getElementById('penyakitCards');
+  el.innerHTML = Object.entries(illnessData).map(([key,d])=>`
+    <a href="#/penyakit/${key}" class="card link reveal">
+      <span class="card-accent" style="background:${d.icon==='ic-sage'?'var(--sage-soft)':d.icon==='ic-gold'?'var(--gold-soft)':'var(--primary-soft)'};"></span>
+      <span class="ic-badge ${d.icon}">${d.icon==='ic-clay'?ICON.flame:d.icon==='ic-sage'?ICON.bulb:ICON.warn}</span>
+      <h3>${d.title}</h3>
+      <p>${d.tagline}</p>
+      <span class="more">Ketahui lebih lanjut ${ICON.arrow}</span>
+    </a>`).join('');
+}
+function buildQuotes(){
+  const el = document.getElementById('quotesGrid');
+  el.innerHTML = quotes.map(q=>`
+    <div class="q-card reveal">
+      <span class="big-q">&rdquo;</span>
+      <p>${q}</p>
+      <span class="by"><span class="heart">${ICON.heart}</span> BabyClick</span>
+    </div>`).join('');
+}
+
+/* ============================================================
+   DETAIL RENDERERS
+============================================================ */
+function renderInfoDetail(key){
+  const d = infoData[key];
+  if(!d) return renderNotFound();
+  const related = Object.entries(infoData).filter(([k])=>k!==key);
+  return `
+    <div class="wrap detail-hero">
+      <a href="#/maklumat" class="btn-back">${ICON.back} Kembali ke Maklumat</a>
+      <span class="age-tag reveal" style="font-size:.82rem;margin-top:1rem;">${d.age}</span>
+      <h1 class="reveal">${d.title}</h1>
+      <p class="lead reveal">${d.intro}</p>
+    </div>
+    <div class="wrap detail-body">
+      <div class="detail-cols">
+        <div>
+          ${d.sections.map((s,i)=>`
+            <div class="detail-section reveal">
+              <h3><span class="n">${i+1}</span>${s.h}</h3>
+              <ul class="check-list">${s.items.map(it=>`<li>${ICON.check}<span>${it}</span></li>`).join('')}</ul>
+            </div>`).join('')}
+          <div class="tip-box reveal">
+            <div class="tip-head">${ICON.bulb} Tahukah Anda</div>
+            <p>${d.tip}</p>
+          </div>
+        </div>
+        <aside class="side-card reveal">
+          <h4>Fasa Lain</h4>
+          ${related.map(([k,r])=>`<a href="#/maklumat/${k}" class="pill-link">${r.age} ${ICON.arrow}</a>`).join('')}
+        </aside>
+      </div>
+    </div>`;
+}
+
+function renderIllnessDetail(key){
+  const d = illnessData[key];
+  if(!d) return renderNotFound();
+  const related = Object.entries(illnessData).filter(([k])=>k!==key);
+  return `
+    <div class="wrap detail-hero">
+      <a href="#/penyakit" class="btn-back">${ICON.back} Kembali ke Penyakit</a>
+      <h1 class="reveal" style="margin-top:1rem;">${d.title}</h1>
+      <p class="lead reveal">${d.intro}</p>
+    </div>
+    <div class="wrap detail-body">
+      <div class="detail-cols">
+        <div>
+          <div class="detail-section reveal">
+            <h3><span class="n">${ICON.warn}</span>Simptom</h3>
+            <ul class="check-list">${d.symptoms.map(it=>`<li>${ICON.check}<span>${it}</span></li>`).join('')}</ul>
+          </div>
+          <div class="detail-section reveal">
+            <h3><span class="n" style="background:var(--sage-soft);color:var(--sage-deep);">${ICON.heart}</span>Cara Penjagaan</h3>
+            <ol class="num-list">${d.care.map(it=>`<li><span>${it}</span></li>`).join('')}</ol>
+          </div>
+          <div class="warn-box reveal">
+            <div class="tip-head">${ICON.warn} Bila Perlu Jumpa Doktor</div>
+            <p>${d.warning}</p>
+          </div>
+        </div>
+        <aside class="side-card reveal">
+          <h4>Penyakit Lain</h4>
+          ${related.map(([k,r])=>`<a href="#/penyakit/${k}" class="pill-link">${r.title} ${ICON.arrow}</a>`).join('')}
+        </aside>
+      </div>
+    </div>`;
+}
+
+function renderRecipeDetail(key){
+  const d = recipeData[key];
+  if(!d) return renderNotFound();
+  return `
+    <div class="wrap detail-hero">
+      <a href="${d.back}" class="btn-back">${ICON.back} ${d.backLabel}</a>
+      <div style="font-size:3.2rem;margin:1rem 0 .4rem;" class="reveal">${d.emoji}</div>
+      <h1 class="reveal">${d.title}</h1>
+      <p class="lead reveal">${d.tagline}</p>
+      <div class="recipe-meta reveal">
+        <span class="meta">${ICON.age} ${d.age}</span>
+        <span class="meta">${ICON.flame} ${d.time}</span>
+      </div>
+    </div>
+    <div class="wrap detail-body">
+      <div class="detail-cols">
+        <div>
+          <div class="detail-section reveal">
+            <h3><span class="n">${ICON.check}</span>Cara Penyediaan</h3>
+            <ol class="num-list">${d.steps.map(s=>`<li><span>${s}</span></li>`).join('')}</ol>
+          </div>
+          <div class="tip-box reveal">
+            <div class="tip-head">${ICON.bulb} Petua</div>
+            <p>${d.tip}</p>
+          </div>
+        </div>
+        <aside class="side-card reveal">
+          <h4>Bahan-Bahan</h4>
+          <ul class="check-list" style="gap:.6rem;">${d.ingredients.map(b=>`<li>${ICON.check}<span>${b}</span></li>`).join('')}</ul>
+        </aside>
+      </div>
+    </div>`;
+}
+
+function renderNotFound(){
+  return `<div class="wrap" style="padding:120px 0;text-align:center;">
+    <h1 style="font-size:2.4rem;margin-bottom:1rem;">Halaman tidak ditemui</h1>
+    <p class="lead" style="margin:0 auto 2rem;">Maaf, kandungan yang anda cari tiada.</p>
+    <a href="#/utama" class="btn btn-primary">Kembali ke Utama</a>
+  </div>`;
+}
+
+/* ============================================================
+   ROUTER
+============================================================ */
+const pages = document.querySelectorAll('.page');
+const navAnchors = document.querySelectorAll('nav.links a');
+const detailPage = document.getElementById('detailPage');
+
+function showPage(name){
+  pages.forEach(p=>p.classList.toggle('active', p.dataset.page===name));
+}
+function setActiveNav(base){
+  navAnchors.forEach(a=>a.classList.toggle('active', a.dataset.route===base));
+}
+function runReveal(scope){
+  const items = (scope||document).querySelectorAll('.reveal');
+  items.forEach((el,i)=>{
+    el.classList.remove('is-visible');
+    el.style.transitionDelay = Math.min(i*70,560)+'ms';
+  });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    items.forEach(el=>el.classList.add('is-visible'));
+  }));
+}
+
+function router(){
+  const hash = location.hash.replace(/^#\/?/,'') || 'utama';
+  const seg = hash.split('/').filter(Boolean);
+  const base = seg[0] || 'utama';
+  const sub = seg[1];
+
+  closeMenu();
+
+  if(sub){
+    let html = '';
+    if(base==='maklumat') html = renderInfoDetail(sub);
+    else if(base==='penyakit') html = renderIllnessDetail(sub);
+    else if(base==='makanan' || base==='resipi') html = renderRecipeDetail(sub);
+    else html = renderNotFound();
+    detailPage.innerHTML = html;
+    showPage('detail');
+    setActiveNav(base==='resipi'?'makanan':base);
+    window.scrollTo({top:0,behavior:'auto'});
+    runReveal(detailPage);
+    return;
+  }
+
+  const valid = ['utama','maklumat','makanan','resipi','penyakit','petikan','hubungi'];
+  const page = valid.includes(base) ? base : 'utama';
+  showPage(page);
+  setActiveNav(page==='resipi'?'makanan':page);
+  window.scrollTo({top:0,behavior:'auto'});
+  runReveal(document.querySelector(`.page[data-page="${page}"]`));
+}
+
+window.addEventListener('hashchange', router);
+
+/* ============================================================
+   NAV: mobile menu + scroll state
+============================================================ */
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+const nav = document.getElementById('nav');
+function closeMenu(){ navLinks.classList.remove('open'); burger.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
+burger.addEventListener('click', ()=>{
+  const open = navLinks.classList.toggle('open');
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open?'true':'false');
+});
+window.addEventListener('scroll', ()=>{
+  nav.classList.toggle('scrolled', window.scrollY>10);
+});
+
+/* ============================================================
+   CONTACT FORM (client-side)
+============================================================ */
+function wireForm(){
+  const btn = document.getElementById('sendBtn');
+  if(!btn) return;
+  const nama = document.getElementById('nama');
+  const emel = document.getElementById('emel');
+  const mesej = document.getElementById('mesej');
+  const success = document.getElementById('formSuccess');
+  const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+  function validate(field, ok){
+    document.getElementById(field).classList.toggle('invalid', !ok);
+    return ok;
+  }
+  btn.addEventListener('click', ()=>{
+    const v1 = validate('f-nama', nama.value.trim().length>0);
+    const v2 = validate('f-emel', isEmail(emel.value.trim()));
+    const v3 = validate('f-mesej', mesej.value.trim().length>0);
+    if(v1 && v2 && v3){
+      success.classList.add('show');
+      nama.value=''; emel.value=''; mesej.value='';
+      setTimeout(()=>success.classList.remove('show'), 5000);
+    }
+  });
+}
+
+/* ============================================================
+   INIT
+============================================================ */
+buildMaklumat();
+buildMakanan();
+buildRecipeList();
+buildPenyakit();
+buildQuotes();
+wireForm();
+router();
+</script>
+</body>
+</html>
